@@ -32,6 +32,7 @@ import { knowledgeDesignCss } from './design-tokens.js'
 import { availableActivitySession, deriveCurrentSession } from './knowledge-activity-state.js'
 import { supportsDockedPanels } from './docked-panel-compat.js'
 import cssText from './client.css'
+import navigationIcon from './icon_line_course.svg'
 import { settingsSurfaceCss } from './settings-surface.js'
 import { registerMainPanel } from './main-panel-compat.js'
 import { installCitationLinks } from './citation-links.js'
@@ -51,6 +52,15 @@ import {
 
 const PLUGIN_ID = '@cmjt/dsh-knowledge'
 const STYLE_ID = `${PLUGIN_ID}/client`
+const navigationIconMask = `url("data:image/svg+xml,${encodeURIComponent(navigationIcon)}")`
+
+function KnowledgeNavIcon({ size = 16 }: { size?: number }) {
+  return <span aria-hidden="true" style={{
+    display: 'inline-block', flexShrink: 0, width: size, height: size,
+    backgroundColor: 'currentColor', maskImage: navigationIconMask, WebkitMaskImage: navigationIconMask,
+    maskSize: 'contain', WebkitMaskSize: 'contain', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat',
+  }} />
+}
 // The embedded management page ships a static <title>; never surface it as a
 // "current document" label in the native strip.
 const GENERIC_FRAME_TITLES = new Set(['dsh 知识库', 'dsh 资料库', 'dsh knowledge', '知识库', '资料库', 'knowledge'])
@@ -143,7 +153,7 @@ export function apply(ctx: ClientContext): void {
       id: PLUGIN_ID,
       order: 20,
       label: () => '资料库',
-    }, () => <IconDataOutline16 aria-hidden="true" />))
+    }, () => <KnowledgeNavIcon />))
   } else {
     // 兼容旧版 DSH（无 sidebar.panellist 时回退到 footer action）
     ctx.slots.inject('sidebar.footer.action', () => ctx.slots.register({
@@ -665,7 +675,7 @@ function KnowledgeLauncher({ wide, useSessions, workspace, activity, docked }: S
       title={open ? '返回对话' : '打开资料库工作区'}
       onClick={() => workspace.toggle()}
     >
-      <IconDataOutline16 size={wide ? 16 : 18} />
+      <KnowledgeNavIcon size={wide ? 16 : 18} />
       {wide && <span>资料库</span>}
     </button>}
     <button

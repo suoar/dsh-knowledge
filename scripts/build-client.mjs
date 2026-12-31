@@ -32,7 +32,7 @@ await build({
     '@deepseek-ai/dsh-client-ui-primitives',
     '@deepseek-ai/dsh-client-ui-settings-plugins/client',
   ],
-  loader: { '.css': 'text' },
+  loader: { '.css': 'text', '.svg': 'text' },
   define: { __DSH_KNOWLEDGE_VERSION__: JSON.stringify(packageVersion) },
   banner: {
     js: `window.__ModuleLoader__.load({ id: ${JSON.stringify(pluginId)}, factory: (require) => { var module = { exports: {} }; var exports = module.exports;`,

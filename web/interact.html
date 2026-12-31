@@ -3313,7 +3313,7 @@
         </div>
         <div class="row profile"><button class="ib" data-do="settings" aria-label="资料库设置" data-tip="资料库设置"><i
                     data-ico="Settings"></i></button>
-            <div class="avatar" title="林澄">林</div>
+            <div class="avatar" title=""></div>
         </div>
     </header>
     <main class="workspace">
@@ -3521,7 +3521,7 @@
         function isVideo(f) { return ['MOV', 'MP4'].includes(f) }
         function isImg(f) { return ['PNG', 'JPG', 'JPEG', 'BMP', 'WEBP', 'GIF'].includes(f) }
         function media(f) { return isAudio(f) || isVideo(f) }
-        const tick = Date.now(), day = 86400000, MB = 1024 * 1024, GB = 1024 * MB, limit = 20 * GB, me = '林澄'
+        const tick = Date.now(), day = 86400000, MB = 1024 * 1024, GB = 1024 * MB, limit = 20 * GB, me = ''
         let seq = 100, uid = () => '' + (++seq)
         let docs = samples.map(([name, source, fmt, mb, folder, tags, pages], i) => {
             let time = tick - [12 / 1440, 70 / 1440, 160 / 1440, .98, 1.1, 2, 3, 4, 5, 7, 8, 10, 185, 372, 389][i] * day
